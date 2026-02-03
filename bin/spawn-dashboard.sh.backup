@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+TERM="alacritty"
+
+# (optional but recommended) pause autotiling brain
+swaymsg 'set $autotiling_enabled false'
+
+# 1. Spawn base terminal (this becomes LEFT half)
+swaymsg exec "$TERM"
+sleep 0.3
+
+# 2. Split vertically (left|right) → htop on RIGHT half
+swaymsg splitv
+swaymsg exec "$TERM -e htop"
+sleep 0.3
+
+# 3. Focus back to LEFT half
+swaymsg focus left
+
+# 4. Split horizontally (top/bottom) on LEFT half → top for asciiquarium
+swaymsg splith
+swaymsg exec "$TERM -e asciiquarium --transparent"
+sleep 0.3
+
+# 5. Focus to bottom-left
+swaymsg focus down
+
+# 6. Split vertically (left|right) on bottom-left → tty-clock on left
+swaymsg splitv
+swaymsg exec "$TERM -e tty-clock -c -C 6"
+sleep 0.3
+
+# # 7. Focus to bottom-right (for fastfetch)
+# swaymsg focus right
+# sleep 0.3
+# swaymsg exec "$TERM -e bash -c 'fastfetch; exec bash'"
+
+# restore autotiling
+swaymsg 'set $autotiling_enabled true'
+
